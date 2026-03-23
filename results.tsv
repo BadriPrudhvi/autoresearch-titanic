@@ -1,1 +1,2 @@
 experiment_num	val_auc	precision	recall	f1	num_features	model_type	status	description
+1	0.915924	0.7931	0.8846	0.8364	13	LogisticRegression	KEPT	Add title extraction from Name (Mr, Mrs, Miss, Master, Rare)
