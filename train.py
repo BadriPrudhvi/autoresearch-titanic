@@ -8,8 +8,7 @@ import json
 import time
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
 
 from prepare import get_splits, evaluate
 
@@ -46,16 +45,15 @@ def build_features(df):
 
 
 def train_model(X_train, y_train):
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X_train)
-    model = LogisticRegression(C=1.0, max_iter=1000, random_state=42)
-    model.fit(X_scaled, y_train)
-    return model, scaler
+    model = RandomForestClassifier(
+        n_estimators=300, max_depth=6, min_samples_leaf=4, random_state=42
+    )
+    model.fit(X_train, y_train)
+    return model, None
 
 
 def predict(model, scaler, X):
-    X_scaled = scaler.transform(X)
-    return model.predict_proba(X_scaled)[:, 1]
+    return model.predict_proba(X)[:, 1]
 
 
 def main():
