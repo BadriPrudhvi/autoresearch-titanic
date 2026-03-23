@@ -53,6 +53,46 @@ opencode --skill program.md
 # Or simply open the repo and tell the agent: "Read program.md and follow the instructions"
 ```
 
+## Experiment Results
+
+10 autonomous experiments. 5 kept. 4 discarded. 1 crash. **AUC improved from 0.8890 to 0.9485 (+6.7%).**
+
+| # | Hypothesis | Model | AUC | Features | Status |
+|---|---|---|---|---|---|
+| 0 | *Baseline* | LogisticRegression | 0.8890 | 9 | Starting point |
+| 1 | Extract title from Name (Mr, Mrs, Miss, Master) | LogisticRegression | 0.9159 | 13 | **KEPT** (+0.027) |
+| 2 | Add family_size and is_alone | LogisticRegression | 0.9155 | 15 | DISCARDED |
+| 3 | Switch to RandomForest (300 trees, depth 6) | RandomForest | 0.9258 | 13 | **KEPT** (+0.010) |
+| 4 | Group-based age imputation (Pclass+Sex median) | RandomForest | 0.9223 | 13 | DISCARDED |
+| 5 | Switch to XGBoost | XGBClassifier | - | - | CRASH (libomp) |
+| 6 | Switch to GradientBoosting (200 trees, depth 3) | GradientBoosting | 0.9438 | 13 | **KEPT** (+0.018) |
+| 7 | Add log-transformed fare | GradientBoosting | 0.9450 | 14 | **KEPT** (+0.001) |
+| 8 | Add sex*pclass interaction feature | GradientBoosting | 0.9485 | 15 | **KEPT** (+0.004) |
+| 9 | Tune hyperparams (500 trees, lr=0.05) | GradientBoosting | 0.9359 | 15 | DISCARDED |
+| 10 | Voting ensemble (GB+RF+LR soft voting) | VotingClassifier | 0.9483 | 15 | DISCARDED |
+
+### Charts
+
+**AUC across all experiments:**
+
+![AUC Progression](charts/01_auc_progression.png)
+
+**Cumulative improvement (kept experiments only):**
+
+![Cumulative Improvement](charts/02_cumulative_improvement.png)
+
+**Summary dashboard:**
+
+![Experiment Summary](charts/03_experiment_summary.png)
+
+### Key Takeaways
+
+- **Feature engineering had the single biggest impact.** Title extraction alone jumped AUC by +0.027. The sex*pclass interaction added another +0.004 on top of a strong model.
+- **Model selection mattered.** GradientBoosting outperformed both LogisticRegression and RandomForest on this dataset.
+- **Not every experiment improves things.** 4 out of 10 were discarded, 1 crashed. That's normal. The autoresearch pattern's value is that it tries things cheaply and only keeps what works.
+- **Ensembles didn't help here.** The VotingClassifier scored marginally below the single GradientBoosting model while adding complexity. Simpler won.
+- **Hyperparameter tuning can go backwards.** Experiment 9 (more trees, lower learning rate) actually hurt performance on this small dataset.
+
 ## Key Design Decisions
 
 - **Fixed evaluation**: `prepare.py` defines the train/val/test split and the evaluation function. The agent can't change how it's measured.
