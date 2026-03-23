@@ -43,6 +43,7 @@ def build_features(df):
     features["title_mrs"] = (titles == "Mrs").astype(int)
     features["title_miss"] = (titles == "Miss").astype(int)
     features["title_master"] = (titles == "Master").astype(int)
+    features["sex_pclass"] = features["sex_male"] * df["Pclass"]
     return features
 
 

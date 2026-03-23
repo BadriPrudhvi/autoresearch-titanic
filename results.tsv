@@ -6,3 +6,4 @@ experiment_num	val_auc	precision	recall	f1	num_features	model_type	status	descri
 5	0.0	0.0	0.0	0.0	13	XGBClassifier	CRASH	Switch to XGBoost - libomp not installed
 6	0.943832	0.8214	0.8846	0.8519	13	GradientBoostingClassifier	KEPT	Switch to GradientBoosting (200 trees, depth 3, lr 0.1)
 7	0.945005	0.8182	0.8654	0.8411	14	GradientBoostingClassifier	KEPT	Add log-transformed fare feature
+8	0.948523	0.8393	0.9038	0.8704	15	GradientBoostingClassifier	KEPT	Add sex*pclass interaction feature
