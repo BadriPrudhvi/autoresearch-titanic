@@ -28,7 +28,9 @@ def extract_title(name):
 def build_features(df):
     features = pd.DataFrame(index=df.index)
     features["age"] = df["Age"].fillna(df["Age"].median())
-    features["fare"] = df["Fare"].fillna(df["Fare"].median())
+    fare = df["Fare"].fillna(df["Fare"].median())
+    features["fare"] = fare
+    features["fare_log"] = np.log1p(fare)
     features["sibsp"] = df["SibSp"]
     features["parch"] = df["Parch"]
     features["sex_male"] = (df["Sex"] == "male").astype(int)
