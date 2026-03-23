@@ -8,7 +8,7 @@ import json
 import time
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 
 from prepare import get_splits, evaluate
 
@@ -45,8 +45,9 @@ def build_features(df):
 
 
 def train_model(X_train, y_train):
-    model = RandomForestClassifier(
-        n_estimators=300, max_depth=6, min_samples_leaf=4, random_state=42
+    model = GradientBoostingClassifier(
+        n_estimators=200, max_depth=3, learning_rate=0.1,
+        subsample=0.8, min_samples_leaf=5, random_state=42
     )
     model.fit(X_train, y_train)
     return model, None
